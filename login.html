@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="shared/common.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="shared/toast.css">
+    <title> Login Page</title>
+</head>
+
+<body>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <div class="container" id="container">
+        <div class="form-container sign-up">
+            <form>
+                <h1>Create Account</h1>
+                <span>Use your email to register</span>
+                    <input type="text" placeholder="Full Name" id="signup-fullname" name="fullName">
+                <input id="signup-email" name="email" type="email" placeholder="Email Address">
+                <input id="signup-password" name="password" type="password" placeholder="Password">
+                    <div id="signup-pw-strength" class="pw-strength"></div>
+                    <div class="field-row">
+                        <label for="signup-role">Role</label>
+                        <select id="signup-role" name="role">
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                            <option value="super_admin">Super Admin</option>
+                        </select>
+                    </div>
+                    <input type="text" placeholder="User Key (only for user)" id="signup-userkey" name="userKey" class="user-key">
+                    <small class="input-help">Enter your User Key (provided by an admin)</small>
+                    <input type="text" placeholder="Admin Key (only for admin)" id="signup-adminkey" name="adminKey" class="admin-key">
+                    <input type="text" placeholder="Super Key (only for super admin)" id="signup-superkey" name="superKey" class="super-key" style="display:none">
+                    <button>Sign Up</button>
+            </form>
+        </div>
+
+        <!-- Super Key Modal (hidden by default) -->
+        <div id="superKeyModal" class="modal" aria-hidden="true">
+            <div class="modal-content">
+                <h3>Super Admin Authorization</h3>
+                <p>Enter the Super Key to proceed with Super Admin registration.</p>
+                <input id="superKeyModalInput" type="password" placeholder="Enter Super Key" style="width:100%; padding:8px; margin-top:8px;" />
+                <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
+                    <button id="superKeyModalCancel" class="btn ghost">Cancel</button>
+                    <button id="superKeyModalConfirm" class="btn">Confirm</button>
+                </div>
+                <div id="superKeyModalError" style="color:#b00020; margin-top:10px; display:none; "></div>
+            </div>
+        </div>
+        <div class="form-container sign-in">
+            <form>
+                <h1>Sign In</h1>
+                <span>Use your registered email and password</span>
+                <input id="signin-email" name="email" type="email" placeholder="Email Address">
+                <input id="signin-password" name="password" type="password" placeholder="Password">
+                <div class="field-row" style="margin:8px 0; display:flex; gap:8px; align-items:center;">
+                    <label for="signin-role" style="margin:0; font-size:13px;">Role</label>
+                    <select id="signin-role" name="role">
+                        <option value="user">User</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <a href="#" id="forgot-password">Forget Your Password?</a>
+                <button id="signin-button" type="submit">Sign In</button>
+            </form>
+        </div>
+        <div class="toggle-container">
+            <div class="toggle">
+                <div class="toggle-panel toggle-left">
+                    <h1>Welcome Back!</h1>
+                    <p>Sign in to access the NC Assessment Dashboard</p>
+                    <button class="hidden" id="login">Sign In</button>
+                </div>
+                <div class="toggle-panel toggle-right">
+                    <h1>Hello!</h1>
+                    <p>Create an account to access NC Assessment Dashboard</p>
+                    <button class="hidden" id="register">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="public-links" style="text-align:center; margin-top:12px;">
+        <a href="VIEWER/Viewer.html">Open Viewer (public)</a>
+    </div>
+
+    <script src="shared/toast.js"></script>
+    <script src="login.js"></script>
+</body>
+
+</html>
